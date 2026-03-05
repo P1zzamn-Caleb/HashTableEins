@@ -65,12 +65,12 @@ void performDesiredOp(char input, DynArr* arr)
 			cin >> inVal;
 			while (r<0 || r >= arr->GetRowCount())
 			{
-				cout << "Input desired row: ";
+				cout << "Input desired row: (0-" << (arr->GetRowCount()-1) << ") ";
 				cin >> r;
 			}
 			while (c<0 || c >= arr->GetColCount())
 			{
-				cout << "Input desired col: ";
+				cout << "Input desired col: (0-" << (arr->GetColCount()-1) << ") ";
 				cin >> c;
 			}
 
