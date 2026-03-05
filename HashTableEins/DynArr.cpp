@@ -194,3 +194,12 @@ DynArr& DynArr::operator=(const DynArr& base) {
 	}
 	return *this;
 }
+
+int DynArr::GetRowCount()const
+{
+	return rowMax;
+}
+int DynArr::GetColCount()const
+{
+	return colMax;
+}

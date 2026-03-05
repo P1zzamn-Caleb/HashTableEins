@@ -27,5 +27,8 @@ public:
 	~DynArr();
 	DynArr(const DynArr& base);
 	DynArr& operator=(const DynArr& base);
+
+	int GetRowCount()const;
+	int GetColCount()const;
 };
 #endif

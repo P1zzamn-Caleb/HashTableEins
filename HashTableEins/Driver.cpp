@@ -1,22 +1,47 @@
-#include "DynArr.h"
 /*
-// Author: Caleb Ellis
-// Name: getMenuInput()
-// Purpose: Gets input from the menu
-// Incoming: none
-// Outgoing: input char
-// Return: char input
+// Group Members: Caleb Ellis, Tori Dean, Chloe Byrd, Jay Goodroe
+//Date: February 27. 2026
+// Purpose: CS 355 DynArr Group Assignment
+// Description: This file contains the main driver program that interacts with the user and performs operations on DynArr class.
 */
+#include "DynArr.h"
+
+char getMenuInput();
+void performDesiredOp(char inVal, DynArr* arr);
+
+int main()
+{
+	char menuInput = ' ';
+	int inVal = 0, rowCount = 0, colCount = 0;
+
+	cout << "How big do you want your 2D array, enter 2 numbers separated by a space: " << endl;
+	cin >> rowCount;
+	cin >> colCount;
+
+	DynArr* arr = new DynArr(rowCount, colCount);
+
+	while (menuInput != 'Q' && menuInput != 'q')
+	{
+		menuInput = getMenuInput();
+		performDesiredOp(menuInput, arr);
+	}
+
+
+	return 0;
+}
+
+
 char getMenuInput()
 {
 	char input;
 
 	cout << "Select an option:" << endl;
-	cout << "+" << endl;
-	cout << "-" << endl;
-	cout << "Print - R (by row) or C (by column)" << endl;
-	cout << "Search - ? " << endl;
-	cout << "Quit - Q" << endl;
+	cout << "\"+\" - Insert" << endl;
+	cout << "\"-\" - Remove" << endl;
+	cout << "\"R\" - Print by row" << endl;
+	cout << "\"C\" - Print by column" << endl;
+	cout << "\"?\" - Search" << endl;
+	cout << "\"Q\" - Quit" << endl;
 	cin >> input;
 	input = toupper(input);
 	return input;
@@ -31,22 +56,29 @@ char getMenuInput()
 */
 void performDesiredOp(char input, DynArr* arr)
 {
-	int inVal = 0, r = 0, c = 0, removedVal = 0;
+	int inVal = 0, r = -1, c = -1, removedVal = 0;
 
 	switch (input)
 	{
-		case ' + ':
+		case '+':
 			cout << "Insert A value to be added to the array: ";
 			cin >> inVal;
-			cout << "Input desired row: ";
-			cin >> r;
-			cout << "Input desired col: ";
-			cin >> c;
+			while (r<0 || r >= arr->GetRowCount())
+			{
+				cout << "Input desired row: ";
+				cin >> r;
+			}
+			while (c<0 || c >= arr->GetColCount())
+			{
+				cout << "Input desired col: ";
+				cin >> c;
+			}
+
 			arr->Insert(inVal, r, c);
 			break;
-		case ' - ':
+		case '-':
 			arr->Remove(removedVal);
-			cout << removedVal;
+			cout << removedVal << endl;
 			break;
 		case 'R':
 			arr->PrintRowMajor();
@@ -54,7 +86,7 @@ void performDesiredOp(char input, DynArr* arr)
 		case 'C':
 			arr->PrintColMajor();
 			break;
-		case ' ? ' :
+		case '?' :
 			cout << "Input A value to be searched for: ";
 			cin >> inVal;
 			arr->Search(inVal, r, c);
