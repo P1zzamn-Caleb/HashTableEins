@@ -49,7 +49,7 @@ char getMenuInput()
 /*
 // Author: Caleb Ellis
 // Name: performDesiredOp
-// Purpose: Performs the user’s desired operation
+// Purpose: Performs the userâ€™s desired operation
 // Incoming: input char and DynArr pointer
 // Outgoing: none
 // Return: none
@@ -91,7 +91,7 @@ void performDesiredOp(char input, DynArr* arr)
 			cin >> inVal;
 			arr->Search(inVal, r, c);
 			if (arr->Search(inVal, r, c))
-				cout << endl << "Found" << endl;
+				cout << endl << "Found @ " << r << ':' << c << endl;
 			else
 				cout << endl << "Not Found" << endl;
 			break;
