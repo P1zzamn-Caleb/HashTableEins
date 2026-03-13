@@ -20,7 +20,7 @@ int main()
 
 	DynArr* arr = new DynArr(rowCount, colCount);
 
-	while (menuInput != 'Q' && menuInput != 'q')
+	while (menuInput != 'Q')
 	{
 		menuInput = getMenuInput();
 		performDesiredOp(menuInput, arr);
